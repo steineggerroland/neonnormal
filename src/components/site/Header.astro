@@ -1,0 +1,15 @@
+---
+import Brand from './Brand.astro';
+import { navigation } from '../../data/site';
+---
+
+<header class="site-header wrap">
+  <Brand />
+  <nav aria-label="Hauptnavigation">
+    {navigation.map(([href, label]) => (
+      <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+        {label}
+      </a>
+    ))}
+  </nav>
+</header>

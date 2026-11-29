@@ -1,0 +1,67 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import StrengthCard from '../components/ui/StrengthCard.astro';
+import { strengths } from '../data/strengths';
+---
+
+<SiteLayout
+  title="Haltung"
+  description="Komplexität durchdringen, Ruhe und Klarheit vermitteln, Strukturen schaffen und Menschen weiterbringen: so arbeitet Roland Steinegger."
+>
+  <section id="haltung" class="approach section" aria-labelledby="approach-title">
+    <div class="wrap">
+      <p class="eyebrow">02 / WIE ICH ARBEITE</p>
+      <div class="approach-intro">
+        <h1 class="page-title" id="approach-title">
+          Viele Ideen.
+          <br />
+          <em>Ein klarer Kompass.</em>
+        </h1>
+        <p>
+          Ich denke gerne in die Tiefe und bringe Ruhe in komplexe Themen. Neugier führt mich zu
+          ungewöhnlichen Ideen; Sorgfalt, offene Fragen und ehrliches Feedback helfen mir, daraus
+          tragfähige Lösungen zu entwickeln.
+        </p>
+      </div>
+      <div class="strengths">
+        {strengths.map((strength) => (
+          <StrengthCard {...strength} />
+        ))}
+      </div>
+      <div class="experience">
+        <h2 class="small-heading">Qualität braucht Offenheit.</h2>
+        <p>
+          Ich spreche fachliche Bedenken an und prüfe auch meine eigenen Annahmen. Fehler und
+          Unsicherheiten benennen zu können, gehört für mich zu guter Zusammenarbeit. Tests, Reviews
+          und klare Zuständigkeiten helfen uns, Entscheidungen nachvollziehbar zu machen.
+        </p>
+        <p>
+          Wichtig sind mir gegenseitiger Rückhalt, unterschiedliche Perspektiven und ein
+          Arbeitstempo, das langfristig trägt.
+        </p>
+        <p class="muted">
+          Java & Spring · Softwarearchitektur · DDD & BDD · Identity & Access Management · Mentoring
+        </p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap next-page">
+    <a class="text-link" href="/arbeiten/#containerlogistik">
+      DDD und BDD in der Praxis: die Containerlogistik bei synyx ↗
+    </a>
+  </div>
+</SiteLayout>
+<style>
+  .strengths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 65px;
+    margin-top: 45px;
+  }
+  @media (max-width: 680px) {
+    .strengths {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+  }
+</style>

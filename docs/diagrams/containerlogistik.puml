@@ -1,0 +1,18 @@
+@startuml
+' Vereinfachte Rekonstruktion; keine Originalarchitektur.
+class Containerbewegung <<domain service>> {
+  +versetzen(container: Container, von: Sammelfläche, nach: Sammelfläche)
+}
+class Sammelfläche {
+  +entfernen(c: Container)
+  +absetzen(c: Container)
+}
+class Container
+Containerbewegung ..> Sammelfläche : <<use>>
+Containerbewegung ..> Container : <<use>>
+Sammelfläche "0..1" -- "0..*" Container : beherbergt
+note bottom
+  Modellannahme: Container dürfen vorübergehend unzugeordnet sein.
+  Keine Komposition, keine Aussage über Transaktionen oder Kapazitäten.
+end note
+@enduml

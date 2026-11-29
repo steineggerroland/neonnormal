@@ -1,0 +1,94 @@
+[
+  {
+    "id": "infl0",
+    "order": 0,
+    "title": "infl0",
+    "eyebrow": "EIGENES PROJEKT / IM PERSÖNLICHEN EINSATZ",
+    "lead": "Informationen nach eigenen Regeln.",
+    "paragraphs": [
+      "Artikel sammeln, mit Sprachmodellen aufbereiten und nach den eigenen Interessen sortieren. Ein selbst gestalteter Algorithmus gewichtet Themen und Aktualität – nach den Vorlieben der lesenden Person."
+    ],
+    "tags": ["Python", "Vue.js / TypeScript", "Gherkin"],
+    "details": [
+      {
+        "title": "Mein Beitrag",
+        "paragraphs": [
+          "Produktidee, fachliche Modellierung, Architektur und UX. Dazu KI-unterstützte Implementierung, eigene Reviews und verhaltensorientierte Tests. Ich nutze infl0 selbst; die Weiterentwicklung richtet sich nach dem tatsächlichen Bedarf."
+        ]
+      }
+    ],
+    "link": {
+      "href": "https://github.com/steineggerroland/infl0",
+      "label": "Projekt auf GitHub"
+    }
+  },
+  {
+    "id": "containerlogistik",
+    "order": 1,
+    "title": "Wenn der Code die richtige Sprache spricht.",
+    "eyebrow": "SYNYX / ARCHITEKTURARBEIT IM TEAM",
+    "lead": null,
+    "paragraphs": [
+      "Eine Anwendung für Containerlogistik auf Hinterlandterminals war nach dem Modell einer Lagerhauslogistik aufgebaut. Die Dokumentation musste ständig zwischen diesen Welten übersetzen. Im Team waren wir uns einig: Dieses Modell erschwerte die Weiterentwicklung.",
+      "Ich führte BDD ein, um das fachliche Verhalten abzusichern. Auf dieser Grundlage überarbeiteten wir das Modell gemeinsam innerhalb eines zweiwöchigen Sprints. Danach konnten wir mit passenden Domänenbegriffen arbeiten und neue Features leichter und schneller umsetzen."
+    ],
+    "tags": ["Domain-Driven Design", "BDD", "Refactoring"],
+    "details": [
+      {
+        "title": "Was sich im Code veränderte",
+        "paragraphs": [
+          "Vorher steuerte ein „Organizer“ die Containerbewegung; die Bewegungsfunktion wurde an einen „Storage“ übergeben. Nach der Überarbeitung lag die Bewegung in einem Domänenservice: Ein konkretes Containerobjekt wird von einer Sammelfläche entfernt und auf einer anderen abgesetzt.",
+          "Damit änderten sich nicht nur die Namen. Die Verantwortung für die Bewegung bekam einen fachlich verständlichen Platz, und der Code drückte den Vorgang im Terminal unmittelbar aus."
+        ]
+      },
+      {
+        "title": "Mein Beitrag und die Teamleistung",
+        "paragraphs": [
+          "Die Anwendung hatte bereits viele Tests, die überwiegend kleinteilige technische Details prüften. Mein wesentlicher Beitrag war die Einführung von BDD: Wir beschrieben und testeten das erwartete Verhalten aus fachlicher Sicht.",
+          "Diese Tests gaben uns Vertrauen, die interne Struktur zu verändern. Die anschließende Überarbeitung war eine gemeinsame Teamleistung. Der zweiwöchige Sprint beschreibt die Modellüberarbeitung nach dieser Vorbereitung, nicht den gesamten Zeitraum der BDD-Einführung."
+        ]
+      }
+    ],
+    "link": null
+  },
+  {
+    "id": "leguli",
+    "order": 2,
+    "title": "Sicherheit, die mitdenkt.",
+    "eyebrow": "LEGULI / 2020–2023",
+    "lead": null,
+    "paragraphs": [
+      "Eine Anwendung für den vertraulichen Dokumentenaustausch zwischen Kanzleien und Mandanten. Entwickelt mit Java, Spring und Vue.js – mit clientseitiger Ende-zu-Ende-Verschlüsselung für Dokumente."
+    ],
+    "tags": ["Java / Spring", "Verschlüsselung", "BDD"],
+    "details": [
+      {
+        "title": "Mein Beitrag",
+        "paragraphs": [
+          "Als Mitgründer und Full-Stack-Entwickler verantwortete ich die Anwendungssicherheit, arbeitete an Verschlüsselung und Schlüsselverwaltung und sicherte wichtige Abläufe mit BDD-Frontend-Tests ab. Gemeinsam mit einer UX-Designerin arbeiteten wir daran, komplexe Sicherheit verständlich bedienbar zu machen."
+        ]
+      }
+    ],
+    "link": null
+  },
+  {
+    "id": "vereins-it",
+    "order": 3,
+    "title": "Strukturen für Menschen.",
+    "eyebrow": "AUTISMUS KARLSRUHE E. V. / SEIT JULI 2026",
+    "lead": null,
+    "paragraphs": [
+      "Als Vorstandsmitglied und Schriftführer unterstütze ich den Wiederaufbau von Vereinsstrukturen und Angeboten. Ich übernehme die Vereins-IT und schaffe Werkzeuge, mit denen andere mitgestalten können."
+    ],
+    "tags": ["Zusammenarbeit", "Selbsthosting", "Teilhabe"],
+    "details": [
+      {
+        "title": "Technik und Engagement",
+        "paragraphs": [
+          "Die Website habe ich auf WordPress umgestellt, Nextcloud für die Teamarbeit und listmonk für Newsletter und Mitgliedermails eingerichtet. Außerdem leite ich eine Eltern-Selbsthilfegruppe und unterstütze die Selbsthilfegruppe für Erwachsene."
+        ]
+      }
+    ],
+    "link": null
+  }
+]

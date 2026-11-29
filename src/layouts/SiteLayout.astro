@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Roland Steinegger: Softwareentwicklung, Architektur und ungewöhnliche Lösungswege.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — neonnormal</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={
+        import.meta.env.PUBLIC_SITE_INDEXABLE === 'true' ? 'index, follow' : 'noindex, nofollow'
+      }
+    />
+    <meta name="theme-color" content="#191b1b" />
+    <meta property="og:title" content={`${title} — neonnormal`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">
+      Direkt zum Inhalt
+    </a>
+    <Header />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

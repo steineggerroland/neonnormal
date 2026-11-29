@@ -1,0 +1,15 @@
+---
+import Brand from './Brand.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer wrap">
+  <Brand />
+  <span>© {year} Roland Steinegger</span>
+  <div class="footer-links">
+    <a href="/impressum/">Impressum</a>
+    <a href="/datenschutzhinweise/">Datenschutz</a>
+    <a href="https://github.com/steineggerroland">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/roland-h-steinegger/">LinkedIn ↗</a>
+  </div>
+</footer>
