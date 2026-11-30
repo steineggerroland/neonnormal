@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectSection from '../components/projects/ProjectSection.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<SiteLayout title="Arbeiten">
+  <section id="arbeiten" class="work wrap section" aria-labelledby="work-title">
+    <div class="section-heading">
+      <p class="eyebrow">01 / AUSGEWÄHLTE ARBEITEN</p>
+      <h1 class="page-title" id="work-title">
+        Ideen müssen irgendwann
+        <br />
+        <em>funktionieren.</em>
+      </h1>
+      <p>
+        Einblicke in meine Softwareprojekte: fachliche Modellierung mit Domain-Driven Design (DDD),
+        Behavior-Driven Development (BDD) und sichere Webanwendungen mit Java und Spring.
+      </p>
+    </div>
+    {projects.map((project) => (
+      <ProjectSection project={project.data} />
+    ))}
+  </section>
+</SiteLayout>

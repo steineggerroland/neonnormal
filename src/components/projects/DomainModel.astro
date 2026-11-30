@@ -1,0 +1,169 @@
+<figure class="uml-model">
+  <p class="eyebrow">KURSBUCHUNG / ERFUNDENES LEHRBEISPIEL</p>
+  <div
+    class="uml-scroll"
+    tabindex="0"
+    role="region"
+    aria-label="UML-Klassendiagramm, auf kleinen Bildschirmen horizontal scrollbar"
+  >
+    <svg viewBox="0 0 540 400" role="img" aria-labelledby="uml-title uml-description">
+      <title id="uml-title">Kursbuchung als Domänenservice</title>
+      <desc id="uml-description">
+        Der Domänenservice Kursbuchung verwendet Kurs und Anmeldung. Ein Kurs hat null bis viele
+        Anmeldungen. Jede Anmeldung gehört genau zu einem Kurs.
+      </desc>
+      <defs>
+        <marker
+          id="uml-dependency"
+          viewBox="0 0 12 12"
+          refX="11"
+          refY="6"
+          markerWidth="9"
+          markerHeight="9"
+          orient="auto"
+        >
+          <path d="M1 1 L11 6 L1 11" fill="none" stroke="currentColor" stroke-width="1.4" />
+        </marker>
+      </defs>
+      <g class="uml-class">
+        <rect x="45" y="20" width="450" height="116" />
+        <text x="270" y="43" text-anchor="middle" class="uml-stereotype">
+          «domain service»
+        </text>
+        <text x="270" y="67" text-anchor="middle" class="uml-name">
+          Kursbuchung
+        </text>
+        <path d="M45 80 H495" />
+        <text x="60" y="104">
+          + buchen(kurs: Kurs)
+        </text>
+        <text x="78" y="124">
+          : Anmeldung
+        </text>
+      </g>
+      <g class="uml-dependencies">
+        <path d="M140 136 V244" marker-end="url(#uml-dependency)" />
+        <path d="M405 136 V244" marker-end="url(#uml-dependency)" />
+        <text x="153" y="198">
+          «use»
+        </text>
+        <text x="418" y="198">
+          «use»
+        </text>
+      </g>
+      <g class="uml-class">
+        <rect x="20" y="250" width="220" height="90" />
+        <text x="130" y="278" text-anchor="middle" class="uml-name">
+          Kurs
+        </text>
+        <path d="M20 290 H240" />
+        <text x="34" y="310">
+          + freiePlaetze(): int
+        </text>
+        <text x="34" y="330">
+          + reservieren()
+        </text>
+        <rect x="365" y="250" width="155" height="90" />
+        <text x="442" y="278" text-anchor="middle" class="uml-name">
+          Anmeldung
+        </text>
+        <path d="M365 290 H520" />
+      </g>
+      <g class="uml-association">
+        <path d="M240 302 H365" />
+        <text x="246" y="291">
+          1
+        </text>
+        <text x="330" y="291">
+          0..*
+        </text>
+        <text x="302" y="362" text-anchor="middle">
+          hat
+        </text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>
+    Frei erfundenes Lehrbeispiel zur fachlichen Modellierung, keine Rekonstruktion eines
+    Kundenprojekts.
+  </figcaption>
+  <details>
+    <summary>
+      Diagramm als Text und Modellgrenzen <span aria-hidden="true">+</span>
+    </summary>
+    <p>
+      Eine Anmeldung gehört genau zu einem Kurs; ein Kurs hat 0..* Anmeldungen. Die durchgezogene
+      Linie ist eine Assoziation. Gestrichelte Pfeile zeigen Verwendungsabhängigkeiten des
+      Domänenservices Kursbuchung.
+    </p>
+    <p>
+      Der Service prüft die verfügbaren Plätze, reserviert einen Platz und erzeugt eine Anmeldung.
+      Das vereinfachte Modell zeigt keine Teilnehmenden, Wartelisten oder Stornierungen. Die atomare
+      Verarbeitung konkurrierender Buchungen müsste bei einer Implementierung gesondert gelöst
+      werden.
+    </p>
+  </details>
+</figure>
+<style>
+  .uml-model {
+    margin: 0;
+    padding: 24px;
+    background: var(--panel);
+    min-width: 0;
+  }
+  .uml-model .eyebrow {
+    font-size: 10px;
+  }
+  .uml-scroll {
+    overflow-x: auto;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 430px;
+    color: var(--lime);
+  }
+  svg text {
+    fill: var(--text);
+    stroke: none;
+    font:
+      13px ui-monospace,
+      monospace;
+  }
+  svg .uml-name {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  svg .uml-stereotype {
+    fill: var(--lime);
+    font-size: 12px;
+  }
+  .uml-class rect {
+    fill: var(--bg);
+    stroke: var(--lime);
+  }
+  .uml-class path,
+  .uml-association path {
+    stroke: var(--lime);
+    fill: none;
+  }
+  .uml-dependencies path {
+    stroke: var(--accent);
+    stroke-dasharray: 6 5;
+    fill: none;
+    color: var(--accent);
+  }
+  .uml-dependencies text {
+    fill: var(--muted);
+  }
+  figcaption {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 15px;
+  }
+  .uml-scroll:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import Portrait from '../components/ui/Portrait.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="Roland Steinegger">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="eyebrow">
+      <span class="dot"></span> ROLAND STEINEGGER <span class="divider">/</span> SOFTWARE &
+      ARCHITEKTUR
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1 id="hero-title">
+          Ich denke
+          <br />
+          um die <span class="accent">Ecke.</span>
+          <br />
+          <span class="quiet">Und bleibe dran.</span>
+        </h1>
+        <div class="hero-copy">
+          <p>
+            Ich bin Roland Steinegger, Softwareentwickler und Softwarearchitekt aus Karlsruhe. Ich
+            arbeite gerne an kniffligen Problemen und entwickle Lösungen, die im Alltag
+            funktionieren.
+          </p>
+          <p>
+            Meine Schwerpunkte sind Java und Spring, fachliche Modellierung mit Domain-Driven Design
+            (DDD) und verhaltensorientierte Tests mit Behavior-Driven Development (BDD).
+          </p>
+        </div>
+        <a class="button" href="/arbeiten/">
+          Meine Arbeit entdecken <span aria-hidden="true">↘</span>
+        </a>
+      </div>
+      <Portrait variant="hero" />
+    </div>
+    <div class="hero-bottom">
+      <span>Diplom-Informatiker · Softwareentwicklung · Architektur</span>
+      <span>
+        Karlsruhe, Deutschland <span aria-hidden="true">↙</span>
+      </span>
+    </div>
+  </section>
+  <section class="wrap home-paths section" aria-labelledby="paths-title">
+    <p class="eyebrow">WEITERDENKEN</p>
+    <h2 id="paths-title">Ein paar Wege zu mir.</h2>
+    <div class="path-grid">
+      <a href="/arbeiten/">
+        <span class="eyebrow">01 / ARBEITEN</span>
+        <h3>Von der Idee zum Code. ↗</h3>
+        <p>Vier Projektgeschichten über Architektur, Sicherheit und Technik für Menschen.</p>
+      </a>
+      <a href="/haltung/">
+        <span class="eyebrow">02 / HALTUNG</span>
+        <h3>Ein klarer Kompass. ↗</h3>
+        <p>Wie ich Probleme angehe, Ideen überprüfe und Wissen weitergebe.</p>
+      </a>
+      <a href="/kontakt/">
+        <span class="eyebrow">03 / KONTAKT</span>
+        <h3>Ins Gespräch kommen. ↗</h3>
+        <p>Eine passende Aufgabe, eine ungewöhnliche Idee oder eine gute Frage?</p>
+      </a>
+    </div>
+  </section>
+</SiteLayout>

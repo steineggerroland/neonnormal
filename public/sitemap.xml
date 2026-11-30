@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+       <loc>https://neonnormal.eu/</loc>
+       <lastmod>2026-11-29T22:59:34+00:00</lastmod>
+       <priority>1.0000</priority>
+  </url>
+  <url>
+       <loc>https://neonnormal.eu/sitemap-index.xml</loc>
+       <lastmod>2026-11-29T22:59:34+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://neonnormal.eu/arbeiten/</loc>
+       <lastmod>2026-11-29T22:59:34+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://neonnormal.eu/haltung/</loc>
+       <lastmod>2026-11-29T22:59:34+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://neonnormal.eu/ueber-mich/</loc>
+       <lastmod>2026-11-29T22:59:34+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://neonnormal.eu/kontakt/</loc>
+       <lastmod>2026-11-29T22:59:34+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://neonnormal.eu/impressum/</loc>
+       <lastmod>2026-11-29T22:59:34+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://neonnormal.eu/datenschutzhinweise/</loc>
+       <lastmod>2026-11-29T22:59:34+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+</urlset>

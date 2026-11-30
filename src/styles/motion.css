@@ -1,0 +1,162 @@
+/* Native document transitions: ordinary navigation and script execution stay intact. */
+.site-header nav a {
+  position: relative;
+}
+.site-header nav a[aria-current='page'] {
+  text-decoration: none;
+}
+.site-header nav a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -7px;
+  height: 2px;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+  .site-header nav a[aria-current='page']::after {
+    view-transition-name: navigation-marker;
+  }
+  .portrait img {
+    view-transition-name: roland-portrait;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 220ms;
+    animation-timing-function: ease-in-out;
+  }
+  ::view-transition-old(root) {
+    animation: page-out 180ms ease-out both;
+  }
+  ::view-transition-new(root) {
+    animation: page-in 220ms ease-out both;
+  }
+  /* Keep the header still while its active marker moves independently. */
+  ::view-transition-old(site-header) {
+    animation: none;
+    opacity: 0;
+  }
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+  ::view-transition-old(roland-portrait),
+  ::view-transition-new(roland-portrait) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .button,
+  .text-link,
+  .path-grid > a,
+  .site-header nav a,
+  summary {
+    transition:
+      color 160ms ease-out,
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      transform 160ms ease-out;
+  }
+  .button:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+  }
+  .text-link:focus-visible,
+  summary:is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* The same title-and-rule accent for cards, projects and disclosures. */
+@media (hover: hover) {
+  .path-grid > a:hover,
+  article.project:hover,
+  article.strength:hover,
+  details:has(> summary:hover) {
+    border-color: var(--accent);
+  }
+  .path-grid > a:hover h3,
+  .project:hover > .project-copy > .project-title,
+  .strength:hover > h2,
+  details > summary:hover {
+    color: var(--accent);
+  }
+}
+.path-grid > a:focus-visible,
+article.project:focus-within,
+details:has(> summary:focus-visible) {
+  border-color: var(--accent);
+}
+.path-grid > a:focus-visible h3,
+.project:focus-within > .project-copy > .project-title,
+details > summary:focus-visible {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(roland-portrait),
+  ::view-transition-old(roland-portrait),
+  ::view-transition-new(roland-portrait) {
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  article.project,
+  article.strength,
+  details {
+    transition: border-color 180ms ease-out;
+  }
+  .project-title,
+  .strength > h2,
+  .path-grid h3 {
+    transition: color 180ms ease-out;
+  }
+  summary span {
+    transition: transform 260ms ease;
+  }
+  /* Native details keeps keyboard semantics; older browsers open immediately. */
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 300ms ease,
+        opacity 220ms ease,
+        content-visibility 300ms allow-discrete;
+    }
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}

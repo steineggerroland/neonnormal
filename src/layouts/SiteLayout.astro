@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import '../styles/motion.css';
+import { SEO } from 'astro-seo';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/roland-steinegger.png';
+import { pageSeo } from '../data/seo';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+interface Props {
+  title: string;
+  description?: string;
+}
+const metadata = pageSeo[Astro.url.pathname];
+const title = metadata?.title ?? `${Astro.props.title} — neonnormal`;
+const description = metadata?.description ?? Astro.props.description;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const preview = await getImage({ src: portrait, width: 800, format: 'jpeg', quality: 85 });
+const imageUrl = new URL(preview.src, Astro.site).href;
+const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === 'true';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL('/#roland-steinegger', Astro.site).href,
+  name: 'Roland Steinegger',
+  url: new URL('/', Astro.site).href,
+  image: imageUrl,
+  jobTitle: 'Softwareentwickler und Softwarearchitekt',
+  homeLocation: { '@type': 'City', name: 'Karlsruhe' },
+  knowsAbout: [
+    'Java',
+    'Spring',
+    'Domain-Driven Design',
+    'Behavior-Driven Development',
+    'Identity and Access Management',
+  ],
+  sameAs: [
+    'https://github.com/steineggerroland',
+    'https://www.linkedin.com/in/roland-h-steinegger/',
+    'https://cm.tm.kit.edu/staff_steinegger.php',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonical}
+      noindex={!indexable}
+      nofollow={!indexable}
+      openGraph={{
+        basic: { title, type: 'website', image: imageUrl, url: canonical },
+        optional: { description, locale: 'de_DE', siteName: 'neonnormal – Roland Steinegger' },
+        image: { width: 800, height: 800, type: 'image/jpeg', alt: 'Roland Steinegger' },
+      }}
+      twitter={{
+        card: 'summary',
+        title,
+        description,
+        image: imageUrl,
+        imageAlt: 'Roland Steinegger',
+      }}
+    />
+    <meta name="theme-color" content="#191b1b" />
+    {(Astro.url.pathname === '/' || Astro.url.pathname === '/ueber-mich/') && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(person).replace(/</g, '\\u003c')}
+      />
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">
+      Direkt zum Inhalt
+    </a>
+    <Header />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

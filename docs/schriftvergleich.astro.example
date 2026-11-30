@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Schriftvergleich">
+<section class="wrap section font-comparison">
+<p class="eyebrow">NEONNORMAL / SCHRIFTSTUDIE</p>
+<h1 class="page-title">Zwei Schriften.<br /><em>Zwei Persönlichkeiten.</em></h1>
+<p class="muted">Der gleiche Name, die gleichen Farben. Die Schrift verändert den Ton.</p>
+<article class="font-option">
+<div class="font-option-title"><h2>Press Start 2P</h2><span class="eyebrow">VERSPIELT · DIGITAL · RETRO</span></div>
+<div class="sample-header"><a class="sample-logo pixel" href="/">neon<span>normal</span></a><span class="sample-navigation" aria-hidden="true">Arbeiten &nbsp; Haltung &nbsp; Kontakt</span></div>
+<p>Eine klare Verbindung zur Computerkultur. Die Pixel geben dem Namen Ecken und Eigenwilligkeit, während die übrige Seite ruhig bleibt.</p>
+<div class="sample-footer"><span class="pixel">neonnormal</span><span>Auch klein noch erkennbar.</span></div>
+</article>
+<article class="font-option">
+<div class="font-option-title"><h2>Black Ops One</h2><span class="eyebrow">MARKANT · SCHWER · SCHABLONENARTIG</span></div>
+<div class="sample-header"><a class="sample-logo stencil" href="/">neon<span>normal</span></a><span class="sample-navigation" aria-hidden="true">Arbeiten &nbsp; Haltung &nbsp; Kontakt</span></div>
+<p>Kompakter und kräftiger. Die unterbrochenen Buchstaben wirken auf mich industriell und etwas militärisch – eine deutlich andere Stimmung als die offene, spielerische Pixelschrift.</p>
+<div class="sample-footer"><span class="stencil">neonnormal</span><span>Auch klein noch erkennbar.</span></div>
+</article>
+<p class="muted">Beide Varianten sind lokal eingebunden. Fließtext und Navigation behalten ihre bisherige Schrift. Der Stern entfällt in diesen Entwürfen, damit der Schriftzug für sich wirkt.</p>
+<a class="text-link" href="/">Zur bisherigen Startseite ↗</a>
+</section>
+<style>
+@font-face{font-family:'Press Start 2P';src:url('/fonts/PressStart2P-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Black Ops One';src:url('/fonts/BlackOpsOne-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+.font-comparison{max-width:1050px}.font-comparison>p{max-width:700px}.font-option{border-top:1px solid var(--line);padding-block:36px;margin-top:30px}.font-option-title{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.font-option-title h2{font-size:23px;letter-spacing:-.5px;margin:0 0 15px}.font-option-title .eyebrow{margin-bottom:15px}.sample-header{background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:35px 25px;margin-bottom:24px;flex-wrap:wrap}.sample-logo{text-decoration:none;font-weight:400;letter-spacing:0;line-height:1.6}.sample-logo span{color:var(--accent)}.pixel{font-family:'Press Start 2P',monospace;font-size:23px;font-weight:400;font-synthesis:none;letter-spacing:0}.stencil{font-family:'Black Ops One',sans-serif;font-size:35px;font-weight:400;font-synthesis:none;letter-spacing:0}.sample-navigation{font-size:12px;color:var(--muted)}.font-option>p{max-width:730px;color:var(--muted);font-size:16px}.sample-footer{display:flex;gap:25px;align-items:center;flex-wrap:wrap}.sample-footer .pixel{font-size:14px}.sample-footer .stencil{font-size:22px}.sample-footer>span:last-child{font-size:12px;color:var(--muted)}
+@media(max-width:600px){.sample-header{padding:25px 15px}.sample-logo.pixel{font-size:clamp(17px,5vw,23px)}.sample-logo.stencil{font-size:32px}.sample-navigation{width:100%}}
+</style>
+</SiteLayout>

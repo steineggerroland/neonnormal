@@ -1,0 +1,94 @@
+[
+  {
+    "id": "infl0",
+    "order": 0,
+    "title": "infl0",
+    "eyebrow": "EIGENES PROJEKT / IM PERSÖNLICHEN EINSATZ",
+    "lead": "Informationen nach eigenen Regeln.",
+    "paragraphs": [
+      "Artikel sammeln, mit Sprachmodellen aufbereiten und nach den eigenen Interessen sortieren. Ein selbst gestalteter Algorithmus gewichtet Themen und Aktualität – nach den Vorlieben der lesenden Person."
+    ],
+    "tags": ["Python", "Vue.js / TypeScript", "Gherkin"],
+    "details": [
+      {
+        "title": "Mein Beitrag",
+        "paragraphs": [
+          "Produktidee, fachliche Modellierung, Architektur und UX. Dazu KI-unterstützte Implementierung, eigene Reviews und verhaltensorientierte Tests. Ich nutze infl0 selbst; die Weiterentwicklung richtet sich nach dem tatsächlichen Bedarf."
+        ]
+      }
+    ],
+    "link": {
+      "href": "https://github.com/steineggerroland/infl0",
+      "label": "Projekt auf GitHub"
+    }
+  },
+  {
+    "id": "fachliche-modelle",
+    "order": 1,
+    "title": "Wenn der Code die richtige Sprache spricht.",
+    "eyebrow": "METHODEN / ARCHITEKTURARBEIT IM TEAM",
+    "lead": null,
+    "paragraphs": [
+      "Ich führte in einem Softwareprojekt Behavior-Driven Development (BDD) ein, um das erwartete Verhalten aus fachlicher Sicht zu beschreiben und zu testen. Damit schuf ich eine Grundlage für die gemeinsame Überarbeitung des fachlichen Modells.",
+      "Mein Beitrag lag darin, die fachliche Absicherung aufzubauen und die Weiterentwicklung des Modells mitzugestalten. Die Umsetzung war eine Teamleistung. Fachlich passende Begriffe und klare Zuständigkeiten erleichterten anschließend die Weiterentwicklung."
+    ],
+    "tags": ["Domain-Driven Design", "BDD", "Refactoring"],
+    "details": [
+      {
+        "title": "Mein Beitrag und die Zusammenarbeit",
+        "paragraphs": [
+          "Ich brachte BDD in das Projekt ein und half dabei, fachliche Erwartungen in überprüfbare Szenarien zu übersetzen. Diese Absicherung gab dem Team mehr Vertrauen bei Änderungen an der internen Struktur.",
+          "Die Modellüberarbeitung erfolgte gemeinsam im Team. Hier beschreibe ich die Arbeitsweise ohne Zuordnung zu einem Arbeitgeber, Kunden oder konkreten Anwendungsgebiet."
+        ]
+      },
+      {
+        "title": "Erfundenes Beispiel: Kursbuchung",
+        "paragraphs": [
+          "Das Diagramm zeigt ein eigenständiges Lehrbeispiel: Eine Kursbuchung erzeugt eine Anmeldung, sofern im Kurs noch ein Platz frei ist. Es stellt kein von mir umgesetztes Kundenprojekt dar.",
+          "Ein BDD-Szenario könnte lauten: Angenommen, ein Kurs ist ausgebucht. Wenn eine weitere Buchung versucht wird, dann wird sie abgelehnt und keine Anmeldung angelegt. Dieses Verhalten bleibt prüfbar, auch wenn sich die interne Implementierung ändert."
+        ]
+      }
+    ],
+    "link": null
+  },
+  {
+    "id": "leguli",
+    "order": 2,
+    "title": "Sicherheit, die mitdenkt.",
+    "eyebrow": "LEGULI / 2020–2023",
+    "lead": null,
+    "paragraphs": [
+      "Eine Anwendung für den vertraulichen Dokumentenaustausch zwischen Kanzleien und Mandanten. Entwickelt mit Java, Spring und Vue.js – mit clientseitiger Ende-zu-Ende-Verschlüsselung für Dokumente."
+    ],
+    "tags": ["Java / Spring", "Verschlüsselung", "BDD"],
+    "details": [
+      {
+        "title": "Mein Beitrag",
+        "paragraphs": [
+          "Als Mitgründer und Full-Stack-Entwickler verantwortete ich die Anwendungssicherheit, arbeitete an Verschlüsselung und Schlüsselverwaltung und sicherte wichtige Abläufe mit BDD-Frontend-Tests ab. Gemeinsam mit einer UX-Designerin arbeiteten wir daran, komplexe Sicherheit verständlich bedienbar zu machen."
+        ]
+      }
+    ],
+    "link": null
+  },
+  {
+    "id": "vereins-it",
+    "order": 3,
+    "title": "Strukturen für Menschen.",
+    "eyebrow": "AUTISMUS KARLSRUHE E. V. / SEIT JULI 2026",
+    "lead": null,
+    "paragraphs": [
+      "Als Vorstandsmitglied und Schriftführer unterstütze ich den Wiederaufbau von Vereinsstrukturen und Angeboten. Ich übernehme die Vereins-IT und schaffe Werkzeuge, mit denen andere mitgestalten können."
+    ],
+    "tags": ["Zusammenarbeit", "Selbsthosting", "Teilhabe"],
+    "details": [
+      {
+        "title": "Technik und Engagement",
+        "paragraphs": [
+          "Die Website habe ich auf WordPress umgestellt, Nextcloud für die Teamarbeit und listmonk für Newsletter und Mitgliedermails eingerichtet. Außerdem leite ich eine Eltern-Selbsthilfegruppe und unterstütze die Selbsthilfegruppe für Erwachsene."
+        ]
+      }
+    ],
+    "link": null
+  }
+]

@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TagList from '../ui/TagList.astro';
+import Disclosure from '../ui/Disclosure.astro';
+import ReaderIllustration from './ReaderIllustration.astro';
+import DomainModel from './DomainModel.astro';
+import EncryptionIllustration from './EncryptionIllustration.astro';
+import CommunityIllustration from './CommunityIllustration.astro';
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+}
+const { project } = Astro.props;
+const illustrations = {
+  infl0: ReaderIllustration,
+  'fachliche-modelle': DomainModel,
+  leguli: EncryptionIllustration,
+  'vereins-it': CommunityIllustration,
+};
+const Illustration = illustrations[project.id];
+---
+
+<article class="project" id={project.id} aria-labelledby={`${project.id}-title`}>
+  <Illustration />
+  <div class="project-copy">
+    <p class="eyebrow">{project.eyebrow}</p>
+    <h2 class="project-title" id={`${project.id}-title`}>
+      {project.title}
+    </h2>
+    {project.lead && <p class="project-lead">{project.lead}</p>}
+    {project.paragraphs.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+    <TagList tags={project.tags} />
+    {project.details.map((detail) => (
+      <Disclosure title={detail.title}>
+        {detail.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </Disclosure>
+    ))}
+    {project.link && (
+      <a class="text-link" href={project.link.href}>
+        {project.link.label} <span aria-hidden="true">↗</span>
+      </a>
+    )}
+  </div>
+</article>
+<style>
+  .project-title {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.7px;
+    margin-bottom: 15px;
+  }
+</style>

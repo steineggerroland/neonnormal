@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/roland-steinegger.png';
+interface Props {
+  variant: 'hero' | 'about';
+}
+const { variant } = Astro.props;
+---
+
+<figure class:list={['portrait', `${variant}-portrait`]}>
+  <Image
+    src={portrait}
+    alt="Roland Steinegger lächelt in die Kamera."
+    widths={[400, 800, 1200]}
+    sizes="(max-width: 680px) calc(100vw - 40px), 500px"
+    format="webp"
+    quality={85}
+    loading={variant === 'hero' ? 'eager' : 'lazy'}
+    fetchpriority={variant === 'hero' ? 'high' : 'auto'}
+  />
+  {variant === 'hero' && (
+    <figcaption>
+      <span>ROLAND STEINEGGER</span>
+      <a href="/ueber-mich/">Der Mensch dahinter ↗</a>
+    </figcaption>
+  )}
+</figure>

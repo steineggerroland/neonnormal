@@ -1,0 +1,46 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  text: string;
+  example: string;
+}
+const { number, title, text, example } = Astro.props;
+---
+
+<article class="strength">
+  <span class="number" aria-hidden="true">
+    {number}
+  </span>
+  <h2>{title}</h2>
+  <p>{text}</p>
+  <p class="example">{example}</p>
+</article>
+<style>
+  .strength {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .number {
+    color: var(--lime);
+    font:
+      11px ui-monospace,
+      monospace;
+  }
+  h2 {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin: 20px 0 15px;
+  }
+  p {
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .example {
+    font-size: 14px;
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+    margin-top: 22px;
+  }
+</style>

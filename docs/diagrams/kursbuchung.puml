@@ -1,0 +1,18 @@
+@startuml
+' Frei erfundenes Lehrbeispiel, kein Kundenprojekt.
+class Kursbuchung <<domain service>> {
+  +buchen(kurs: Kurs): Anmeldung
+}
+class Kurs {
+  +freiePlaetze(): int
+  +reservieren()
+}
+class Anmeldung
+Kursbuchung ..> Kurs : <<use>>
+Kursbuchung ..> Anmeldung : <<use>>
+Kurs "1" -- "0..*" Anmeldung : hat
+note bottom
+  Ohne Teilnehmende, Wartelisten und Stornierung.
+  Nebenläufigkeit und Transaktionen nicht dargestellt.
+end note
+@enduml
