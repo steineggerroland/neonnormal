@@ -1,0 +1,83 @@
+---
+const milestones = [
+  {
+    name: 'KIT',
+    title: 'Sicherheit verstehen und Wissen weitergeben.',
+    text: 'Mein Informatikstudium schloss ich 2012 mit dem Diplom ab. In Forschung und Lehre beschäftigte ich mich mit Identitäts- und Zugriffsmanagement und betreute studentische Projekte und Abschlussarbeiten.',
+  },
+  {
+    name: 'synyx',
+    title: 'Software im Team entwickeln.',
+    text: 'Neben Entwicklung und technischer Teamleitung behielt ich für unser Team das Gesamtvorhaben im Blick. Ich stimmte mich regelmäßig mit den Leads anderer Teams ab und stellte unsere Arbeit und ausgewählte technische Lösungen vor. Dazu kamen Mentoring und Ausbildung.',
+  },
+  {
+    name: 'leguli',
+    title: 'Ein eigenes Produkt gestalten.',
+    text: 'Als Mitgründer und Full-Stack-Entwickler arbeitete ich an einer Anwendung für vertraulichen Dokumentenaustausch. Dabei verband ich Anwendungssicherheit, Verschlüsselung und verständliche Bedienung.',
+  },
+  {
+    name: 'Eigene Projekte und Engagement',
+    title: 'Technik im Alltag einsetzen.',
+    text: 'Mit infl0 entwickle ich ein Werkzeug für meinen eigenen Bedarf. Bei edudea und heute bei Autismus Karlsruhe bringe ich technische Erfahrung in Bildung und Zusammenarbeit ein.',
+  },
+];
+---
+
+<section class="career-milestones" aria-labelledby="milestones-title">
+  <h2 class="small-heading" id="milestones-title">
+    Was meine Arbeit geprägt hat
+  </h2>
+  <p class="intro">
+    Mein Weg verbindet Softwareentwicklung, Forschung und eigene Projekte. Dabei beschäftigt mich
+    immer wieder dieselbe Frage: Wie lassen sich anspruchsvolle technische Lösungen so gestalten,
+    dass Menschen sie verstehen und nutzen können?
+  </p>
+  <div class="milestones-grid">
+    {milestones.map(({ name, title, text }) => (
+      <article data-neon-block>
+        <p class="eyebrow">{name}</p>
+        <h3 data-neon-title>{title}</h3>
+        <p>{text}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .career-milestones {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+  }
+  .intro {
+    max-width: 75ch;
+    color: var(--muted);
+  }
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 65px;
+    margin-top: 30px;
+  }
+  article {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .eyebrow {
+    color: var(--lime);
+  }
+  h3 {
+    font-size: 23px;
+    line-height: 1.3;
+    margin: 16px 0;
+  }
+  article > p:last-child {
+    color: var(--muted);
+    margin-bottom: 0;
+    font-size: 16px;
+  }
+  @media (max-width: 760px) {
+    .milestones-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+  }
+</style>
