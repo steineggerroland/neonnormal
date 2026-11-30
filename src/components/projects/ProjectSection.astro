@@ -19,11 +19,11 @@ const illustrations = {
 const Illustration = illustrations[project.id];
 ---
 
-<article class="project" id={project.id} aria-labelledby={`${project.id}-title`}>
+<article class="project" data-neon-block id={project.id} aria-labelledby={`${project.id}-title`}>
   <Illustration />
   <div class="project-copy">
     <p class="eyebrow">{project.eyebrow}</p>
-    <h2 class="project-title" id={`${project.id}-title`}>
+    <h2 class="project-title" data-neon-title id={`${project.id}-title`}>
       {project.title}
     </h2>
     {project.lead && <p class="project-lead">{project.lead}</p>}

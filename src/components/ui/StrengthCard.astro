@@ -8,11 +8,11 @@ interface Props {
 const { number, title, text, example } = Astro.props;
 ---
 
-<article class="strength">
+<article class="strength" data-neon-block>
   <span class="number" aria-hidden="true">
     {number}
   </span>
-  <h2>{title}</h2>
+  <h2 data-neon-title>{title}</h2>
   <p>{text}</p>
   <p class="example">{example}</p>
 </article>

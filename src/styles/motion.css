@@ -95,28 +95,23 @@
   }
 }
 
-/* The same title-and-rule accent for cards, projects and disclosures. */
+/* Shared opt-in for meaningful content blocks, independent of page layout.
+   Repeated attribute specificity also overrides Astro-scoped border rules. */
 @media (hover: hover) {
-  .path-grid > a:hover,
-  article.project:hover,
-  article.strength:hover,
+  [data-neon-block][data-neon-block][data-neon-block]:hover,
   details:has(> summary:hover) {
     border-color: var(--accent);
   }
-  .path-grid > a:hover h3,
-  .project:hover > .project-copy > .project-title,
-  .strength:hover > h2,
+  [data-neon-block]:hover [data-neon-title],
   details > summary:hover {
     color: var(--accent);
   }
 }
-.path-grid > a:focus-visible,
-article.project:focus-within,
+[data-neon-block][data-neon-block][data-neon-block]:focus-within,
 details:has(> summary:focus-visible) {
   border-color: var(--accent);
 }
-.path-grid > a:focus-visible h3,
-.project:focus-within > .project-copy > .project-title,
+[data-neon-block]:focus-within [data-neon-title],
 details > summary:focus-visible {
   color: var(--accent);
 }
@@ -127,14 +122,11 @@ details > summary:focus-visible {
     animation-duration: 480ms;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  article.project,
-  article.strength,
+  [data-neon-block],
   details {
     transition: border-color 180ms ease-out;
   }
-  .project-title,
-  .strength > h2,
-  .path-grid h3 {
+  [data-neon-title] {
     transition: color 180ms ease-out;
   }
   summary span {
@@ -158,5 +150,24 @@ details > summary:focus-visible {
       block-size: auto;
       opacity: 1;
     }
+  }
+}
+
+/* A small, stationary neon accent for the header wordmark only. */
+@media (hover: hover) {
+  .site-header .wordmark:hover {
+    color: var(--lime);
+    text-shadow: 0 0 12px rgb(202 232 133 / 24%);
+  }
+}
+.site-header .wordmark:focus-visible {
+  color: var(--lime);
+  text-shadow: 0 0 12px rgb(202 232 133 / 24%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .wordmark {
+    transition:
+      color 180ms ease-out,
+      text-shadow 180ms ease-out;
   }
 }

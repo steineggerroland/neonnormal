@@ -37,10 +37,10 @@ const stations = [
   </p>
   <ol>
     {stations.map(([period, employer, role]) => (
-      <li>
+      <li data-neon-block>
         <span class="period">{period}</span>
         <div>
-          <h3>{employer}</h3>
+          <h3 data-neon-title>{employer}</h3>
           <p>{role}</p>
         </div>
       </li>
