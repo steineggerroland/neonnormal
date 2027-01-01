@@ -18,7 +18,7 @@
     "@astrojs/sitemap": "^3.7.6",
     "@playform/compress": "^0.2.6",
     "astro": "7.4.13",
-    "astro-mail-obfuscation": "^3.0.1",
+    "astro-mail-obfuscation": "^4.1.0",
     "astro-seo": "1.2.0"
   },
   "engines": {
